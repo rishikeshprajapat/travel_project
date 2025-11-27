@@ -1,0 +1,152 @@
+<% layout("layouts/boilerplate") -%>
+  
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+
+<div class="card col-6 offset-3 show-card listing-card">
+  <h3><%= listing.title %></h3>
+  <img src="<%= listing.image.url%>" class="card-img-top show-img" alt="listing_image">
+  <div class="card-body">
+
+  <p class="card-text"><i>Owned by: <%= listing.owner.username %></i></p>
+<p class="card-text"><%= listing.description %></p>
+<p class="card-text">
+  Price: &#8377 
+  <%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>
+</p>
+<p class="card-text"><%= listing.location %></p>
+<p class="card-text"><%= listing.country %></p>
+
+  </div>
+</div>
+
+    <br>
+   
+    <% if(currUser && listing.owner._id.equals(currUser._id)){ %>
+
+    <div class="btns row offset-3">
+
+  <!-- Edit Button -->
+
+  <div class="col-3 text-end">
+
+    <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark w-100">Edit</a>
+  </div>
+
+  <!-- Delete Button -->
+  <div class="col-3 text-start">
+    <form method="post" action="/listings/<%= listing._id %>?_method=DELETE">
+      <button class="btn btn-danger w-100">Delete</button>
+    </form>
+  </div>
+ 
+
+</div>
+
+<% } %>
+
+  </div>
+
+<!-------------------- reviews form bcz perticular list his own reviews contains----- -->
+ 
+
+    <div class="col-8 offset-4 mb-3">
+      <% if(currUser) { %>
+      <h4>Leave a Reviews</h4>
+      <form action="/listings/<%= listing.id %>/review" method="POST" novalidate class="needs-validation">
+       <!-- <div class="mb-3 mt-3">
+          <label for="rating" class="form-label">Rating</label>
+         <input type="range" name="review[rating]" id="rating" min="1" max="5" class="form-range">
+
+       </div> -->
+       <!-- rating  -->
+        <div class="mb-3 mt-3">
+          <label for="rating" class="form-label">Rating</label>
+        <fieldset class="starability-slot">
+            
+  
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="0" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+       </div>
+       <!-- ------------commenst box--- -->
+       <div class="mb-3 mt-3">
+        <label for="comment" class="form-label">Commments</label>
+        <textarea type="text" name="review[comment]" id="comment" rows="5" cols="30" class="form-control" required></textarea>
+       <div class="invalid-feedback">Please add some comments for review</div>
+      </div>
+       <button class="btn btn-outline-dark">Submit</button>
+      </form>
+    <% } %>
+<hr>
+
+ <p><b>All Reviews</b></p>
+ <div class="row">
+<% for (let review of listing.reviews) { %>
+  <div class="card col-5 mb-3 ms-3">
+    <div class="card-body">
+      <h5 class="card-title"><%= review.author.username %></h5>
+
+       <p class="starability-result card-text" data-rating="<%= review.rating %>"> Rated: 3 stars</p>
+     <p class="card-text"><%= review.comment %></p>
+      <form method="POST" action="/listings/<%= listing._id %>/review/<%= review._id %>?_method=DELETE" class="mb-3">
+        <button class="btn btn-sm btn-dark">Delete</button>
+      </form>
+
+    </div>
+  </div>
+<% } %>
+</div>
+  
+
+</div>
+</div>
+
+
+
+
+
+
+<!--  ------------------------- BEFORE CODE OF STYLIING-------------------------------------
+<body>
+ 
+  <h1>Listings Details</h1>
+
+  
+  <ul>   
+  
+    <h3><%= listing.title %></h3>
+
+
+    <img src="<%= listing.image %>" alt="<%= listing.title %>" width="300" />
+
+   
+    <p><%= listing.description %></p>
+
+   
+   
+
+   
+    <p>Location: <%= listing.location %>, <%= listing.country %></p>
+  </ul>
+
+  <br>
+
+ 
+  <a href="/listings/<%= listing._id  %>/edit">Edit Your Listing</a>
+
+  
+  <form method="post" action="/listings/<%= listing._id %>?_method=DELETE">
+    <button>Delete list</button>
+  </form>
+</body>
+-->
